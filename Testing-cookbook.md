@@ -1,0 +1,1 @@
+Guidelines, conventions, tips and trick
