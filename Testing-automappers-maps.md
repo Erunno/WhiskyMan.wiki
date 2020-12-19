@@ -14,7 +14,7 @@ public void User_ForAuthModel()
 ```
 
 ### Naming convention
-Name of the test method has to be in format `<name of source class>_<name of destination class>`
+Name of the test method has to be in format of `<name of source class>_<name of destination class>`
 
 ### Code
 Don't create an instance of a tested class in the method itself - write a private factory method and name it as 
