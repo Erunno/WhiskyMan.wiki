@@ -4,22 +4,27 @@ If you need to display some validation messages near to validated input use angu
 You have to use the reactive way of implementing forms since one of the required parameters is `FormGroup`.
 
 ### parameters
+Names are chosen so that they could be read fluently when used.
+``` typescript
+<app-validation-message for="address.street" [in]="form" [with]="errorMessages"></app-validation-message>
+```
+
 #### required
 ``` typescript
-@Input() public form: FormGroup;
+@Input() public in: FormGroup;
 @Input() public for: string;
 ```
-`for` is FormControl accessor in `form` which is also provided as a parameter.
+`for` is FormControl accessor in `in` which is also provided as a parameter.
 
 *Bare in mind that accessor is dependent on nested FormGroups so it can have a format like this: 'userData.username'*
 
 #### optional
 ``` typescript
-@Input() public messages: ValidationMessageDictionary;
+@Input() public with: ValidationMessageDictionary;
 ```
 With this parameter, you can customize your validation messages.
 
-`messages` has the type `ValidationMessageDictionary` which is a dictionary with string keys (keys in FormConstrol.error dictionary - see [angular form validations](https://angular.io/guide/form-validation)) and value can be either string (validation message itself - it is not element-specific) or another dictionary (where keys are names of inputs (like *username*) - not accessors ---> last bit of `for` is taken)
+`with` has the type `ValidationMessageDictionary` which is a dictionary with string keys (keys in FormConstrol.error dictionary - see [angular form validations](https://angular.io/guide/form-validation)) and value can be either string (validation message itself - it is not element-specific) or another dictionary (where keys are names of inputs (like *username*) - not accessors ---> last bit of `for` is taken)
 
 note: if you decide to use a more complex version (element-specific dictionary) you can use special key `__default__`. Its value will be used if an element name is not in your dictionary.
 
@@ -38,21 +43,21 @@ export type ValidationMessageDictionary = { [s: string]: string | ElementSpecifi
 
   <label>Username</label>
   <input type="text" formControlName="username">
-  <app-validation-message for="username" [form]="form" [messages]="errorMessages"></app-validation-message>
+  <app-validation-message for="username" [in]="form" [with]="errorMessages"></app-validation-message>
 
   <div formGroupName="address">
 
     <label>Street</label>
     <input type="text" formControlName="street">
-    <app-validation-message for="address.street" [form]="form" [messages]="errorMessages"></app-validation-message>
+    <app-validation-message for="address.street" [in]="form" [with]="errorMessages"></app-validation-message>
 
     <label>Zip</label>
     <input type="number" formControlName="zip">
-    <app-validation-message for="address.zip" [form]="form" [messages]="errorMessages"></app-validation-message>
+    <app-validation-message for="address.zip" [in]="form" [with]="errorMessages"></app-validation-message>
 
     <label>Number</label>
     <input type="number" formControlName="number">
-    <app-validation-message for="address.number" [form]="form" [messages]="errorMessages"></app-validation-message>
+    <app-validation-message for="address.number" [in]="form" [with]="errorMessages"></app-validation-message>
 
   </div>
 </form>
