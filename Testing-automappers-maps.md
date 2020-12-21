@@ -1,4 +1,4 @@
-All test classes which test mapping have to inherit from class `MappingTest`. This class provides two overloads of one method. In test class use following indenting and naming convention if possible: 
+All test classes which test mapping have to inherit from class `MappingTest`. This class provides three overloads of one method. In test class use following indenting and naming convention if possible: 
 
 ```c#
 [Test]
